@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- ======================================================
+         CONFIGURAÇÕES PRINCIPAIS
+    ======================================================= -->
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Calcule seu IMC e estimativas calóricas, registre medidas corporais e acompanhe sua evolução física."
+    >
+
+    <meta
+        name="keywords"
+        content="calculadora de IMC, calorias, evolução corporal, medidas corporais, personal trainer, acompanhamento fitness"
+    >
+
+    <meta name="author" content="Personal Performance">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#050806">
+
+    <!-- ======================================================
+         COMPARTILHAMENTO
+    ======================================================= -->
+    <meta
+        property="og:title"
+        content="Ferramentas Fitness | Personal Performance"
+    >
+
+    <meta
+        property="og:description"
+        content="Calcule estimativas, registre medidas e acompanhe sua evolução física em um só lugar."
+    >
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+
+    <meta
+        property="og:url"
+        content="https://seudominio.com.br/ferramentas.html"
+    >
+
+    <meta
+        property="og:image"
+        content="src/assets/banner-performance.webp"
+    >
+
+    <meta
+        name="twitter:card"
+        content="summary_large_image"
+    >
+
+    <meta
+        name="twitter:title"
+        content="Ferramentas Fitness | Personal Performance"
+    >
+
+    <meta
+        name="twitter:description"
+        content="IMC, calorias, histórico de medidas e gráficos de evolução."
+    >
+
+    <!-- ======================================================
+         TÍTULO E FAVICON
+    ======================================================= -->
+    <title>
+        Ferramentas Fitness | Personal Performance
+    </title>
+
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="src/assets/favicon.svg"
+    >
+
+    <!-- ======================================================
+         FONTES
+    ======================================================= -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- ======================================================
+         CSS
+    ======================================================= -->
+    <link
+        rel="stylesheet"
+        href="src/css/style.css"
+    >
+
+    <!-- ======================================================
+         JAVASCRIPT
+
+         Chart.js precisa carregar antes do ferramentas.js.
+         Como todos possuem defer, a ordem abaixo é respeitada.
+    ======================================================= -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+        defer
+    ></script>
+
+    <script
+        src="src/js/script.js"
+        defer
+    ></script>
+
+    <script
+        src="src/js/ferramentas.js"
+        defer
+    ></script>
+</head>
+
+<body>
+    <!-- ======================================================
+         ACESSIBILIDADE
+    ======================================================= -->
+    <a
+        class="skip-link"
+        href="#conteudo-principal"
+    >
+        Pular para o conteúdo principal
+    </a>
+
+    <!-- ======================================================
+         TELA DE CARREGAMENTO
+    ======================================================= -->
+    <div
+        class="page-loader"
+        id="pageLoader"
+        aria-hidden="true"
+    >
+        <div class="page-loader__content">
+            <div class="page-loader__brand">
+                <span class="page-loader__brand-mark">
+                    P
+                </span>
+
+                <span class="page-loader__brand-text">
+                    PERSONAL
+                </span>
+            </div>
+
+            <div class="page-loader__bar">
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================
+         PROGRESSO DE ROLAGEM
+    ======================================================= -->
+    <div
+        class="scroll-progress"
+        aria-hidden="true"
+    >
+        <span id="scrollProgressBar"></span>
+    </div>
+
+    <!-- ======================================================
+         CABEÇALHO
+    ======================================================= -->
+    <header
+        class="header scrolled"
+        id="header"
+    >
+        <div class="container header__container">
+            <a
+                class="logo"
+                href="index.html"
+                aria-label="Voltar para a página inicial"
+            >
+                <span class="logo__symbol">
+                    P
+                </span>
+
+                <span class="logo__content">
+                    <strong>PERSONAL</strong>
+                    <small>PERFORMANCE</small>
+                </span>
+            </a>
+
+            <nav
+                class="desktop-nav"
+                aria-label="Navegação principal"
+            >
+                <a
+                    class="desktop-nav__link"
+                    href="index.html"
+                >
+                    Início
+                </a>
+
+                <a
+                    class="desktop-nav__link"
+                    href="index.html#sobre"
+                >
+                    Sobre
+                </a>
+
+                <a
+                    class="desktop-nav__link"
+                    href="index.html#servicos"
+                >
+                    Serviços
+                </a>
+
+                <a
+                    class="desktop-nav__link active"
+                    href="#calculadora"
+                    aria-current="page"
+                >
+                    Calculadora
+                </a>
+
+                <a
+                    class="desktop-nav__link"
+                    href="#evolucao"
+                >
+                    Evolução
+                </a>
+
+                <a
+                    class="desktop-nav__link"
+                    href="index.html#contato"
+                >
+                    Contato
+                </a>
+            </nav>
+
+            <div class="header__actions">
+                <a
+                    class="header__contact"
+                    href="index.html#agendamento"
+                >
+                    Agendar avaliação
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M5 12h14M13 6l6 6-6 6"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </a>
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Abrir menu"
+                    aria-expanded="false"
+                    aria-controls="mobileMenu"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================================================
+             MENU MOBILE
+        =================================================== -->
+        <div
+            class="mobile-menu"
+            id="mobileMenu"
+            aria-hidden="true"
+        >
+            <div class="mobile-menu__header">
+                <a
+                    class="logo"
+                    href="index.html"
+                    aria-label="Voltar para a página inicial"
+                >
+                    <span class="logo__symbol">
+                        P
+                    </span>
+
+                    <span class="logo__content">
+                        <strong>PERSONAL</strong>
+                        <small>PERFORMANCE</small>
+                    </span>
+                </a>
+
+                <button
+                    class="mobile-menu__close"
+                    id="mobileMenuClose"
+                    type="button"
+                    aria-label="Fechar menu"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M6 6l12 12M18 6 6 18"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+                </button>
+            </div>
+
+            <nav
+                class="mobile-menu__nav"
+                aria-label="Navegação mobile"
+            >
+                <a href="index.html">
+                    <span>01</span>
+                    Início
+                </a>
+
+                <a href="index.html#sobre">
+                    <span>02</span>
+                    Sobre
+                </a>
+
+                <a href="index.html#servicos">
+                    <span>03</span>
+                    Serviços
+                </a>
+
+                <a href="#calculadora">
+                    <span>04</span>
+                    Calculadora
+                </a>
+
+                <a href="#evolucao">
+                    <span>05</span>
+                    Evolução
+                </a>
+
+                <a href="index.html#contato">
+                    <span>06</span>
+                    Contato
+                </a>
+            </nav>
+
+            <a
+                class="button button--primary button--full"
+                href="index.html#agendamento"
+            >
+                Agendar avaliação
+            </a>
+
+            <div class="mobile-menu__social">
+                <a
+                    href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Instagram
+                </a>
+
+                <a
+                    href="https://wa.me/5511999999999"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div
+            class="menu-overlay"
+            id="menuOverlay"
+            aria-hidden="true"
+        ></div>
+    </header>
+
+    <!-- ======================================================
+         CONTEÚDO PRINCIPAL
+    ======================================================= -->
+    <main
+        class="tools-page"
+        id="conteudo-principal"
+    >
+        <!-- ==================================================
+             HERO DAS FERRAMENTAS
+        =================================================== -->
+        <section
+            class="tools-page-hero"
+            id="inicio"
+        >
+            <div class="container">
+                <div class="tools-page-hero__content reveal-up">
+                    <span class="section-heading__eyebrow">
+                        Sua evolução em dados
+                    </span>
+
+                    <h1>
+                        Entenda seus números
+
+                        <strong>
+                            e acompanhe seu progresso.
+                        </strong>
+                    </h1>
+
+                    <p>
+                        Utilize a calculadora para obter estimativas de IMC e
+                        calorias. Depois, registre suas medidas e acompanhe a
+                        evolução por meio de histórico e gráficos.
+                    </p>
+
+                    <div class="tools-page-hero__actions">
+                        <a
+                            class="button button--primary"
+                            href="#calculadora"
+                        >
+                            Calcular agora
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M12 5v14m6-6-6 6-6-6"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </a>
+
+                        <a
+                            class="button button--ghost"
+                            href="#evolucao"
+                        >
+                            Registrar evolução
+                        </a>
+
+                        <a
+                            class="button button--outline"
+                            href="index.html"
+                        >
+                            Voltar para o site
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================
+             CALCULADORA FITNESS
+        =================================================== -->
+        <section
+            class="section fitness-tools"
+            id="calculadora"
+        >
+            <div class="container">
+                <div class="section-heading section-heading--center reveal-up">
+                    <span class="section-heading__eyebrow">
+                        Calculadora fitness
+                    </span>
+
+                    <h2>
+                        Transforme informações em
+
+                        <strong>
+                            uma direção mais clara.
+                        </strong>
+                    </h2>
+
+                    <p>
+                        Preencha os dados abaixo para visualizar estimativas de
+                        IMC, metabolismo basal, manutenção calórica e meta diária.
+                    </p>
+                </div>
+
+                <div class="tools-calculator reveal-up">
+                    <!-- ======================================
+                         FORMULÁRIO DA CALCULADORA
+                    ======================================= -->
+                    <div class="tools-calculator__form">
+                        <div class="fitness-calculator__form-header">
+                            <span class="fitness-calculator__step">
+                                Etapa 1
+                            </span>
+
+                            <h3>
+                                Informe seus dados
+                            </h3>
+
+                            <p>
+                                Utilize informações atuais para obter uma
+                                estimativa mais próxima da sua realidade.
+                            </p>
+                        </div>
+
+                        <form
+                            class="calculator-form"
+                            id="calculatorForm"
+                            novalidate
+                        >
+                            <!-- SEXO BIOLÓGICO -->
+                            <fieldset class="form-field form-field--full">
+                                <legend>
+                                    Sexo biológico
+                                </legend>
+
+                                <div
+                                    class="segmented-control"
+                                    role="radiogroup"
+                                    aria-label="Sexo biológico"
+                                >
+                                    <label>
+                                        <input
+                                            type="radio"
+                                            name="calculatorGender"
+                                            value="male"
+                                            checked
+                                        >
+
+                                        <span>
+                                            Masculino
+                                        </span>
+                                    </label>
+
+                                    <label>
+                                        <input
+                                            type="radio"
+                                            name="calculatorGender"
+                                            value="female"
+                                        >
+
+                                        <span>
+                                            Feminino
+                                        </span>
+                                    </label>
+                                </div>
+
+                                <small class="field-error"></small>
+                            </fieldset>
+
+                            <!-- IDADE -->
+                            <div class="form-field">
+                                <label for="calculatorAge">
+                                    Idade
+                                </label>
+
+                                <div class="input-unit">
+                                    <input
+                                        id="calculatorAge"
+                                        name="age"
+                                        type="number"
+                                        inputmode="numeric"
+                                        min="14"
+                                        max="100"
+                                        step="1"
+                                        placeholder="Ex.: 25"
+                                        required
+                                    >
+
+                                    <span>anos</span>
+                                </div>
+
+                                <small class="field-error"></small>
+                            </div>
+
+                            <!-- PESO -->
+                            <div class="form-field">
+                                <label for="calculatorWeight">
+                                    Peso atual
+                                </label>
+
+                                <div class="input-unit">
+                                    <input
+                                        id="calculatorWeight"
+                                        name="weight"
+                                        type="number"
+                                        inputmode="decimal"
+                                        min="30"
+                                        max="350"
+                                        step="0.1"
+                                        placeholder="Ex.: 75"
+                                        required
+                                    >
+
+                                    <span>kg</span>
+                                </div>
+
+                                <small class="field-error"></small>
+                            </div>
+
+                            <!-- ALTURA -->
+                            <div class="form-field">
+                                <label for="calculatorHeight">
+                                    Altura
+                                </label>
+
+                                <div class="input-unit">
+                                    <input
+                                        id="calculatorHeight"
+                                        name="height"
+                                        type="number"
+                                        inputmode="decimal"
+                                        min="120"
+                                        max="230"
+                                        step="1"
+                                        placeholder="Ex.: 175"
+                                        required
+                                    >
+
+                                    <span>cm</span>
+                                </div>
+
+                                <small class="field-error"></small>
+                            </div>
+
+                            <!-- NÍVEL DE ATIVIDADE -->
+                            <div class="form-field">
+                                <label for="calculatorActivity">
+                                    Nível de atividade
+                                </label>
+
+                                <select
+                                    id="calculatorActivity"
+                                    name="activity"
+                                    required
+                                >
+                                    <option
+                                        value=""
+                                        selected
+                                        disabled
+                                    >
+                                        Selecione
+                                    </option>
+
+                                    <option value="1.2">
+                                        Sedentário
+                                    </option>
+
+                                    <option value="1.375">
+                                        Levemente ativo
+                                    </option>
+
+                                    <option value="1.55">
+                                        Moderadamente ativo
+                                    </option>
+
+                                    <option value="1.725">
+                                        Muito ativo
+                                    </option>
+
+                                    <option value="1.9">
+                                        Extremamente ativo
+                                    </option>
+                                </select>
+
+                                <small class="field-error"></small>
+                            </div>
+
+                            <!-- OBJETIVO -->
+                            <div class="form-field form-field--full">
+                                <label for="calculatorGoal">
+                                    Objetivo principal
+                                </label>
+
+                                <select
+                                    id="calculatorGoal"
+                                    name="goal"
+                                    required
+                                >
+                                    <option
+                                        value=""
+                                        selected
+                                        disabled
+                                    >
+                                        Selecione seu objetivo
+                                    </option>
+
+                                    <option value="lose">
+                                        Emagrecimento
+                                    </option>
+
+                                    <option value="maintain">
+                                        Manutenção do peso
+                                    </option>
+
+                                    <option value="gain">
+                                        Ganho de massa muscular
+                                    </option>
+                                </select>
+
+                                <small class="field-error"></small>
+                            </div>
+
+                            <button
+                                class="button button--primary button--full form-field--full"
+                                id="calculateButton"
+                                type="submit"
+                            >
+                                Calcular resultados
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M5 12h14M13 6l6 6-6 6"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </button>
+
+                            <button
+                                class="button button--ghost button--full form-field--full"
+                                id="resetCalculatorButton"
+                                type="button"
+                            >
+                                Limpar calculadora
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- ======================================
+                         RESULTADOS DA CALCULADORA
+                    ======================================= -->
+                    <div
+                        class="fitness-results"
+                        id="calculatorResultsPanel"
+                        aria-live="polite"
+                    >
+                        <!-- ESTADO INICIAL -->
+                        <div
+                            class="fitness-results__empty"
+                            id="calculatorEmptyState"
+                        >
+                            <span class="fitness-results__empty-icon">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M4 19V9m5 10V5m6 14v-7m5 7V7"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linecap="round"
+                                    />
+                                </svg>
+                            </span>
+
+                            <h3>
+                                Seus resultados aparecerão aqui
+                            </h3>
+
+                            <p>
+                                Preencha os campos ao lado para visualizar suas
+                                estimativas de IMC e necessidades calóricas.
+                            </p>
+                        </div>
+
+                        <!-- RESULTADOS PREENCHIDOS -->
+                        <div
+                            class="fitness-results__content"
+                            id="calculatorResultsContent"
+                            hidden
+                        >
+                            <div class="fitness-results__header">
+                                <span>
+                                    Resultado estimado
+                                </span>
+
+                                <button
+                                    id="recalculateButton"
+                                    type="button"
+                                >
+                                    Recalcular
+                                </button>
+                            </div>
+
+                            <div class="fitness-results__main">
+                                <article class="result-highlight">
+                                    <span>
+                                        Índice de Massa Corporal
+                                    </span>
+
+                                    <strong id="bmiValue">
+                                        0,0
+                                    </strong>
+
+                                    <small id="bmiClassification">
+                                        Aguardando cálculo
+                                    </small>
+
+                                    <div
+                                        class="bmi-scale"
+                                        aria-label="Escala de classificação do IMC"
+                                    >
+                                        <span title="Abaixo do peso"></span>
+                                        <span title="Peso adequado"></span>
+                                        <span title="Sobrepeso"></span>
+                                        <span title="Obesidade"></span>
+
+                                        <i
+                                            id="bmiIndicator"
+                                            style="left: 0%;"
+                                        ></i>
+                                    </div>
+                                </article>
+
+                                <div class="fitness-results__cards">
+                                    <article class="result-card">
+                                        <span class="result-card__icon">
+                                            <svg
+                                                viewBox="0 0 24 24"
+                                                aria-hidden="true"
+                                            >
+                                                <path
+                                                    d="M12 22c4-2.5 7-6 7-10.3 0-3.5-2-6.7-5.2-8.7.2 2.7-.7 4.6-2.6 5.8.1-2.5-1.2-4.7-3.4-6.1.3 3.6-2.8 5.5-2.8 9.4C5 17 8.1 20.3 12 22Z"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    stroke-width="1.7"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                />
+                                            </svg>
+                                        </span>
+
+                                        <span>
+                                            <small>
+                                                Metabolismo basal
+                                            </small>
+
+                                            <strong id="basalMetabolismValue">
+                                                0 kcal
+                                            </strong>
+                                        </span>
+                                    </article>
+
+                                    <article class="result-card">
+                                        <span class="result-card__icon">
+                                            <svg
+                                                viewBox="0 0 24 24"
+                                                aria-hidden="true"
+                                            >
+                                                <path
+                                                    d="M3 12h4l2-5 4 10 2-5h6"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    stroke-width="1.8"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                />
+                                            </svg>
+                                        </span>
+
+                                        <span>
+                                            <small>
+                                                Manutenção estimada
+                                            </small>
+
+                                            <strong id="maintenanceCaloriesValue">
+                                                0 kcal
+                                            </strong>
+                                        </span>
+                                    </article>
+
+                                    <article class="result-card">
+                                        <span class="result-card__icon">
+                                            <svg
+                                                viewBox="0 0 24 24"
+                                                aria-hidden="true"
+                                            >
+                                                <path
+                                                    d="m4 15 4-4 4 3 7-8"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    stroke-width="1.8"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                />
+
+                                                <path
+                                                    d="M15 6h4v4"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    stroke-width="1.8"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                />
+                                            </svg>
+                                        </span>
+
+                                        <span>
+                                            <small id="calorieGoalLabel">
+                                                Meta diária estimada
+                                            </small>
+
+                                            <strong id="calorieGoalValue">
+                                                0 kcal
+                                            </strong>
+                                        </span>
+                                    </article>
+                                </div>
+                            </div>
+
+                            <div class="fitness-results__notice">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <circle
+                                        cx="12"
+                                        cy="12"
+                                        r="9"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                    />
+
+                                    <path
+                                        d="M12 11v5m0-8h.01"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                    />
+                                </svg>
+
+                                <p>
+                                    Os resultados são estimativas. Para uma
+                                    estratégia individual, procure profissionais
+                                    de Educação Física, Nutrição e Medicina.
+                                </p>
+                            </div>
+
+                            <a
+                                class="button button--outline button--full"
+                                href="index.html#agendamento"
+                            >
+                                Quero acompanhamento profissional
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================
+             REGISTRO E EVOLUÇÃO
+        =================================================== -->
+        <section
+            class="section student-progress"
+            id="evolucao"
+        >
+            <div class="container">
+                <div class="student-progress__header">
+                    <div class="section-heading section-heading--left reveal-left">
+                        <span class="section-heading__eyebrow">
+                            Registro de evolução
+                        </span>
+
+                        <h2>
+                            Acompanhe mudanças que
+
+                            <strong>
+                                nem sempre aparecem no espelho.
+                            </strong>
+                        </h2>
+                    </div>
+
+                    <p class="student-progress__intro reveal-right">
+                        Registre peso e medidas corporais ao longo do tempo.
+                        Seus dados permanecem salvos somente neste navegador.
+                    </p>
+                </div>
+
+                <div class="student-progress__dashboard">
+                    <!-- ======================================
+                         PAINEL DE REGISTRO
+                    ======================================= -->
+                    <aside class="progress-panel reveal-left">
+                        <div class="progress-panel__header">
+                            <span class="progress-panel__icon">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M5 4h14v16H5z"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        stroke-linejoin="round"
+                                    />
+
+                                    <path
+                                        d="M8 8h8M8 12h8M8 16h5"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        stroke-linecap="round"
+                                    />
+                                </svg>
+                            </span>
+
+                            <span>
+                                <small>
+                                    Novo registro
+                                </small>
+
+                                <h3>
+                                    Adicionar medidas
+                                </h3>
+                            </span>
+                        </div>
+
+                        <form
+                            class="progress-form"
+                            id="progressForm"
+                            novalidate
+                        >
+                            <!-- DATA -->
+                            <div class="form-field form-field--full">
+                                <label for="progressDate">
+                                    Data do registro
+                                </label>
+
+                                <input
+                                    id="progressDate"
+                                    name="date"
+                                    type="date"
+                                    required
+                                >
+
+                                <small class="field-error"></small>
+                            </div>
+
+                            <!-- PESO -->
+                            <div class="form-field form-field--full">
+                                <label for="progressWeight">
+                                    Peso
+                                </label>
+
+                                <div class="input-unit">
+                                    <input
+                                        id="progressWeight"
+                                        name="weight"
+                                        type="number"
+                                        inputmode="decimal"
+                                        min="30"
+                                        max="350"
+                                        step="0.1"
+                                        placeholder="Ex.: 75,5"
+                                        required
+                                    >
+
+                                    <span>kg</span>
+                                </div>
+
+                                <small class="field-error"></small>
+                            </div>
+
+                            <!-- CINTURA -->
+                            <div class="form-field">
+                                <label for="progressWaist">
+                                    Cintura
+                                </label>
+
+                                <div class="input-unit">
+                                    <input
+                                        id="progressWaist"
+                                        name="waist"
+                                        type="number"
+                                        inputmode="decimal"
+                                        min="30"
+                                        max="250"
+                                        step="0.1"
+                                        placeholder="Ex.: 82"
+                                    >
+
+                                    <span>cm</span>
+                                </div>
+
+                                <small class="field-error"></small>
+                            </div>
+
+                            <!-- PEITO -->
+                            <div class="form-field">
+                                <label for="progressChest">
+                                    Peito
+                                </label>
+
+                                <div class="input-unit">
+                                    <input
+                                        id="progressChest"
+                                        name="chest"
+                                        type="number"
+                                        inputmode="decimal"
+                                        min="30"
+                                        max="250"
+                                        step="0.1"
+                                        placeholder="Ex.: 98"
+                                    >
+
+                                    <span>cm</span>
+                                </div>
+
+                                <small class="field-error"></small>
+                            </div>
+
+                            <!-- BRAÇO -->
+                            <div class="form-field">
+                                <label for="progressArm">
+                                    Braço
+                                </label>
+
+                                <div class="input-unit">
+                                    <input
+                                        id="progressArm"
+                                        name="arm"
+                                        type="number"
+                                        inputmode="decimal"
+                                        min="15"
+                                        max="100"
+                                        step="0.1"
+                                        placeholder="Ex.: 35"
+                                    >
+
+                                    <span>cm</span>
+                                </div>
+
+                                <small class="field-error"></small>
+                            </div>
+
+                            <!-- COXA -->
+                            <div class="form-field">
+                                <label for="progressThigh">
+                                    Coxa
+                                </label>
+
+                                <div class="input-unit">
+                                    <input
+                                        id="progressThigh"
+                                        name="thigh"
+                                        type="number"
+                                        inputmode="decimal"
+                                        min="20"
+                                        max="150"
+                                        step="0.1"
+                                        placeholder="Ex.: 58"
+                                    >
+
+                                    <span>cm</span>
+                                </div>
+
+                                <small class="field-error"></small>
+                            </div>
+
+                            <button
+                                class="button button--primary button--full form-field--full"
+                                id="saveProgressButton"
+                                type="submit"
+                            >
+                                Salvar registro
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M5 12h14M13 6l6 6-6 6"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </button>
+                        </form>
+
+                        <button
+                            class="progress-panel__clear"
+                            id="clearProgressHistory"
+                            type="button"
+                        >
+                            Apagar todo o histórico
+                        </button>
+                    </aside>
+
+                    <!-- ======================================
+                         DASHBOARD
+                    ======================================= -->
+                    <div class="progress-dashboard reveal-right">
+                        <div class="progress-dashboard__top">
+                            <div>
+                                <span class="progress-dashboard__eyebrow">
+                                    Visão geral
+                                </span>
+
+                                <h3>
+                                    Sua evolução registrada
+                                </h3>
+                            </div>
+
+                            <div
+                                class="progress-dashboard__period"
+                                id="progressPeriodFilters"
+                                aria-label="Período do histórico"
+                            >
+                                <button
+                                    class="active"
+                                    type="button"
+                                    data-period="all"
+                                >
+                                    Tudo
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-period="30"
+                                >
+                                    30 dias
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-period="90"
+                                >
+                                    90 dias
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-period="180"
+                                >
+                                    6 meses
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- RESUMO -->
+                        <div class="progress-summary">
+                            <article class="progress-summary__card">
+                                <span>
+                                    Peso atual
+                                </span>
+
+                                <strong id="summaryCurrentWeight">
+                                    —
+                                </strong>
+
+                                <small id="summaryWeightChange">
+                                    Sem registros
+                                </small>
+                            </article>
+
+                            <article class="progress-summary__card">
+                                <span>
+                                    Cintura atual
+                                </span>
+
+                                <strong id="summaryCurrentWaist">
+                                    —
+                                </strong>
+
+                                <small id="summaryWaistChange">
+                                    Sem registros
+                                </small>
+                            </article>
+
+                            <article class="progress-summary__card">
+                                <span>
+                                    Registros salvos
+                                </span>
+
+                                <strong id="summaryRecordCount">
+                                    0
+                                </strong>
+
+                                <small id="summaryLastRecord">
+                                    Nenhum registro
+                                </small>
+                            </article>
+                        </div>
+
+                        <!-- GRÁFICO -->
+                        <div class="progress-chart">
+                            <div class="progress-chart__header">
+                                <div>
+                                    <span>
+                                        Histórico visual
+                                    </span>
+
+                                    <h4>
+                                        Gráfico de evolução
+                                    </h4>
+                                </div>
+
+                                <select
+                                    id="progressChartMetric"
+                                    aria-label="Selecionar medida do gráfico"
+                                >
+                                    <option value="weight">
+                                        Peso
+                                    </option>
+
+                                    <option value="waist">
+                                        Cintura
+                                    </option>
+
+                                    <option value="chest">
+                                        Peito
+                                    </option>
+
+                                    <option value="arm">
+                                        Braço
+                                    </option>
+
+                                    <option value="thigh">
+                                        Coxa
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="progress-chart__canvas">
+                                <canvas
+                                    id="progressChart"
+                                    aria-label="Gráfico da evolução corporal"
+                                    role="img"
+                                ></canvas>
+
+                                <div
+                                    class="progress-chart__empty"
+                                    id="progressChartEmpty"
+                                >
+                                    Salve pelo menos dois registros para
+                                    visualizar a evolução no gráfico.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- HISTÓRICO -->
+                        <div class="progress-history">
+                            <div class="progress-history__header">
+                                <div>
+                                    <span>
+                                        Registros salvos
+                                    </span>
+
+                                    <h4>
+                                        Histórico de medidas
+                                    </h4>
+                                </div>
+
+                                <span id="progressHistoryCount">
+                                    0 registros
+                                </span>
+                            </div>
+
+                            <div class="progress-history__table-wrapper">
+                                <table class="progress-history__table">
+                                    <thead>
+                                        <tr>
+                                            <th>Data</th>
+                                            <th>Peso</th>
+                                            <th>Cintura</th>
+                                            <th>Peito</th>
+                                            <th>Braço</th>
+                                            <th>Coxa</th>
+                                            <th>Ação</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="progressHistoryBody">
+                                        <tr class="progress-history__empty">
+                                            <td colspan="7">
+                                                Nenhum registro salvo neste
+                                                dispositivo.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- AVISO DE PRIVACIDADE -->
+                        <div class="fitness-results__notice">
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M12 3 4 7v5c0 4.8 3.4 7.8 8 9 4.6-1.2 8-4.2 8-9V7l-8-4Z"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linejoin="round"
+                                />
+
+                                <path
+                                    d="m9 12 2 2 4-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+
+                            <p>
+                                Seus registros ficam armazenados apenas no
+                                navegador deste dispositivo por meio do
+                                armazenamento local. Eles não são enviados para
+                                servidores nem compartilhados com terceiros.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================
+             CHAMADA FINAL
+        =================================================== -->
+        <section class="impact-banner">
+            <div class="impact-banner__media">
+                <img
+                    src="src/assets/banner-performance.webp"
+                    alt="Treinamento de alta performance"
+                    loading="lazy"
+                >
+            </div>
+
+            <div
+                class="impact-banner__overlay"
+                aria-hidden="true"
+            ></div>
+
+            <div class="container impact-banner__container">
+                <div class="impact-banner__content reveal-up">
+                    <span>
+                        Dados ajudam. Direção profissional transforma.
+                    </span>
+
+                    <h2>
+                        Use as ferramentas para acompanhar.
+
+                        <strong>
+                            Use o método para evoluir.
+                        </strong>
+                    </h2>
+
+                    <a
+                        class="button button--light"
+                        href="index.html#agendamento"
+                    >
+                        Agendar uma avaliação
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M5 12h14M13 6l6 6-6 6"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================
+         RODAPÉ
+    ======================================================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <a
+                        class="logo"
+                        href="index.html"
+                        aria-label="Voltar para a página inicial"
+                    >
+                        <span class="logo__symbol">
+                            P
+                        </span>
+
+                        <span class="logo__content">
+                            <strong>PERSONAL</strong>
+                            <small>PERFORMANCE</small>
+                        </span>
+                    </a>
+
+                    <p>
+                        Treinamento inteligente para pessoas que decidiram
+                        transformar intenção em resultado.
+                    </p>
+
+                    <div class="footer__social">
+                        <a
+                            href="https://www.instagram.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Instagram"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <rect
+                                    x="3"
+                                    y="3"
+                                    width="18"
+                                    height="18"
+                                    rx="5"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                />
+
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                />
+
+                                <circle
+                                    cx="17.5"
+                                    cy="6.5"
+                                    r="1"
+                                    fill="currentColor"
+                                />
+                            </svg>
+                        </a>
+
+                        <a
+                            href="https://wa.me/5511999999999"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="WhatsApp"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.4-4.7A8.5 8.5 0 1 1 20.5 11.7Z"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </a>
+
+                        <a
+                            href="mailto:contato@personalperformance.com.br"
+                            aria-label="E-mail"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <rect
+                                    x="3"
+                                    y="5"
+                                    width="18"
+                                    height="14"
+                                    rx="2"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                />
+
+                                <path
+                                    d="m4 7 8 6 8-6"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer__links">
+                    <div class="footer__column">
+                        <h3>Site</h3>
+
+                        <a href="index.html">
+                            Início
+                        </a>
+
+                        <a href="index.html#sobre">
+                            Sobre
+                        </a>
+
+                        <a href="index.html#servicos">
+                            Serviços
+                        </a>
+
+                        <a href="index.html#resultados">
+                            Resultados
+                        </a>
+
+                        <a href="index.html#contato">
+                            Contato
+                        </a>
+                    </div>
+
+                    <div class="footer__column">
+                        <h3>Ferramentas</h3>
+
+                        <a href="#calculadora">
+                            Calculadora de IMC
+                        </a>
+
+                        <a href="#calculadora">
+                            Estimativa de calorias
+                        </a>
+
+                        <a href="#evolucao">
+                            Registro de medidas
+                        </a>
+
+                        <a href="#evolucao">
+                            Gráfico de evolução
+                        </a>
+                    </div>
+
+                    <div class="footer__column">
+                        <h3>Acompanhamento</h3>
+
+                        <a href="index.html#treinos">
+                            Treinos
+                        </a>
+
+                        <a href="index.html#agendamento">
+                            Agendar avaliação
+                        </a>
+
+                        <a href="index.html#depoimentos">
+                            Depoimentos
+                        </a>
+
+                        <a href="index.html#contato">
+                            Falar com o personal
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer__cta">
+                    <span>
+                        Próximo passo
+                    </span>
+
+                    <h3>
+                        Transforme suas estimativas em uma estratégia feita
+                        para você.
+                    </h3>
+
+                    <a
+                        class="button button--primary"
+                        href="index.html#agendamento"
+                    >
+                        Agendar avaliação
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p>
+                    © <span id="currentYear">2026</span>
+                    Personal Performance. Todos os direitos reservados.
+                </p>
+
+                <div>
+                    <a href="#">
+                        Política de privacidade
+                    </a>
+
+                    <a href="#">
+                        Termos de uso
+                    </a>
+                </div>
+
+                <p class="footer__developer">
+                    Desenvolvido com estratégia e performance.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================================================
+         WHATSAPP FLUTUANTE
+    ======================================================= -->
+    <a
+        class="floating-whatsapp"
+        href="https://wa.me/5511999999999?text=Olá!%20Vim%20pela%20área%20de%20ferramentas%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20acompanhamento."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Falar pelo WhatsApp"
+    >
+        <span class="floating-whatsapp__tooltip">
+            Fale comigo
+        </span>
+
+        <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+        >
+            <path
+                d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.4-4.7A8.5 8.5 0 1 1 20.5 11.7Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+
+            <path
+                d="M8.2 8.2c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.8 1.8c.1.3.1.5-.1.7l-.6.8c-.2.2-.2.4 0 .7.7 1.2 1.7 2.1 2.9 2.7.3.2.5.1.7-.1l.8-1c.2-.2.4-.3.7-.2l1.8.9c.3.1.4.3.4.6 0 .4-.2 1.3-.8 1.8-.5.5-1.3.8-2.2.6-1.2-.2-3.1-.9-5-2.7-1.5-1.4-2.5-3.2-2.8-4.4-.3-.9-.1-1.6.2-2.1Z"
+                fill="currentColor"
+            />
+        </svg>
+
+        <span class="floating-whatsapp__pulse"></span>
+    </a>
+
+    <!-- ======================================================
+         VOLTAR AO TOPO
+    ======================================================= -->
+    <button
+        class="back-to-top"
+        id="backToTop"
+        type="button"
+        aria-label="Voltar ao topo"
+    >
+        <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+        >
+            <path
+                d="m6 14 6-6 6 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+        </svg>
+    </button>
+
+    <!-- ======================================================
+         NOTIFICAÇÕES
+    ======================================================= -->
+    <div
+        class="toast-container"
+        id="toastContainer"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+    <!-- ======================================================
+         AVISO SEM JAVASCRIPT
+    ======================================================= -->
+    <noscript>
+        <div class="noscript-warning">
+            Ative o JavaScript para utilizar a calculadora, salvar registros e
+            visualizar os gráficos de evolução.
+        </div>
+    </noscript>
+</body>
+</html>
